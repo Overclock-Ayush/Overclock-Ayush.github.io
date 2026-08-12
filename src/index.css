@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    @apply bg-paper-50 text-ink-900 dark:bg-ink-900 dark:text-paper-100 font-body antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::selection {
+    @apply bg-amber/30 text-inherit;
+  }
+
+  /* Visible keyboard focus */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #ffb454;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-content px-6 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs sm:text-[13px] tracking-wide text-amber-deep dark:text-amber;
+  }
+
+  .section-title {
+    @apply mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight text-ink-900 dark:text-paper-50;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-ink-200/60 bg-white shadow-soft-light
+           dark:border-ink-600 dark:bg-ink-800 dark:shadow-soft;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink-200 bg-paper-100 px-3 py-1
+           font-mono text-[12.5px] text-ink-700
+           dark:border-ink-600 dark:bg-ink-700/60 dark:text-paper-200;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ink-900 px-5 py-3
+           font-body text-sm font-semibold text-paper-50 shadow-soft-light transition-all duration-200
+           hover:-translate-y-0.5 hover:shadow-glow
+           dark:bg-amber dark:text-ink-950 dark:hover:bg-amber-soft;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ink-300 bg-transparent px-5 py-3
+           font-body text-sm font-semibold text-ink-800 transition-all duration-200
+           hover:-translate-y-0.5 hover:border-ink-900
+           dark:border-ink-500 dark:text-paper-100 dark:hover:border-amber dark:hover:text-amber;
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image: theme('backgroundImage.grid-light');
+    background-size: 44px 44px;
+  }
+  .dark .bg-grid {
+    background-image: theme('backgroundImage.grid-dark');
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg, #ffb454 0%, #ff8a65 45%, #7dd3fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
